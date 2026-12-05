@@ -25,7 +25,7 @@ PS C:\work\pdms-fe\PdmsWeb> npm install apexcharts ng-apexcharts --save
 -------------------------------------------------------------
 # create component
 -------------------------------------------------------------
-PS C:\work\pdms-fe\PdmsWeb> ng g c app/pages/servers
+PS C:\work\pdms-fe\PdmsWeb\src> ng g c app/pages/menu
 ------------------------------------------------------------
 # create service
 ------------------------------------------------------------
