@@ -20,12 +20,12 @@ PS C:\work\pdms-fe> ng new PdmsWeb --style=css --ssr=false
 -------------------------------------------------------------
 # install package
 -------------------------------------------------------------
-PS C:\work\pdms-fe> npm install @lucide/angular --save
-PS C:\work\pdms-fe> npm install apexcharts ng-apexcharts --save
+PS C:\work\pdms-fe\PdmsWeb> npm install @lucide/angular --save
+PS C:\work\pdms-fe\PdmsWeb> npm install apexcharts ng-apexcharts --save
 -------------------------------------------------------------
 # create component
 -------------------------------------------------------------
-PS C:\work\pdms-fe> ng g c app/pages/servers
+PS C:\work\pdms-fe\PdmsWeb> ng g c app/pages/servers
 ------------------------------------------------------------
 # create service
 ------------------------------------------------------------
