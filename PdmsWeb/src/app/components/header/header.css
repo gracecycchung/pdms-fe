@@ -1,0 +1,28 @@
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background: #0b3d66;
+}
+
+/* 手機版縮小左右內距 */
+@media (max-width: 768px) {
+  .page-header {
+    padding: 8px 6px;
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #e8f1fa;
+  letter-spacing: 0.5px;
+}
