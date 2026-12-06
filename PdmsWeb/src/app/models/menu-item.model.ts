@@ -26,9 +26,9 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: LucideDatabase.icon,
     label: '基本資料設定',
     children: [
-      { label: '帳號設定管理', route: '/accounts' },
-      { label: '產品設定管理', route: '/products' },
-      { label: '佈署標的設定管理', route: '/targets' }
+      { label: '帳號設定管理', route: '/settings/accounts' },
+      { label: '產品設定管理', route: '/settings/products' },
+      { label: '佈署標的設定管理', route: '/settings/targets' }
     ]
   },
   {
@@ -36,8 +36,8 @@ export const MENU_ITEMS: MenuItem[] = [
     icon: LucideRocket.icon,
     label: '程式碼建置佈署',
     children: [
-      { label: 'pipeline 建立管理', route: '/pipelines' },
-      { label: 'deployment 建立管理', route: '/sdeployments' }
+      { label: 'pipeline 建立管理', route: '/build-deploy/pipelines' },
+      { label: 'deployment 建立管理', route: '/build-deploy/deployments' }
     ]
   },
   { key: 'about', icon: LucideInfo.icon, label: '關於', route: '/about' }

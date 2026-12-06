@@ -1,0 +1,11 @@
+/* 頁面容器 */
+.page-container {
+  padding: 24px;
+}
+
+/* 頁面標題 */
+.page-title {
+  margin: 0;
+  font-size: 24px;
+  color: #1a73e8;
+}

@@ -1,0 +1,109 @@
+<aside class="menu-sidebar" [class.menu-sidebar-collapsed]="collapsed()">
+  <header class="menu-brand">
+    <span class="menu-brand-icon">
+      <svg lucideBoxes [size]="24"></svg>
+    </span>
+    @if (!collapsed()) {
+      <span class="menu-brand-title">PDMS</span>
+    }
+    <button
+      type="button"
+      class="menu-collapse-toggle"
+      (click)="toggleSidebar()"
+      [title]="collapsed() ? '展開選單' : '收合選單'"
+    >
+      @if (collapsed()) {
+        <svg lucideChevronsRight [size]="16"></svg>
+      } @else {
+        <svg lucideChevronsLeft [size]="16"></svg>
+      }
+    </button>
+  </header>
+
+  <nav class="menu-nav">
+    <ul class="menu-list">
+      @for (item of menuItems; track item.key) {
+        <li>
+          @if (item.children) {
+            <button
+              type="button"
+              class="menu-link menu-link-parent"
+              [class.menu-link-expanded]="isExpanded(item.key)"
+              [title]="item.label"
+              (click)="toggleMenu(item.key)"
+            >
+              <svg [lucideIcon]="item.icon" [size]="20" class="menu-icon"></svg>
+              @if (!collapsed()) {
+                <span class="menu-label">{{ item.label }}</span>
+                @if (isExpanded(item.key)) {
+                  <svg lucideChevronDown [size]="16" class="menu-chevron"></svg>
+                } @else {
+                  <svg lucideChevronRight [size]="16" class="menu-chevron"></svg>
+                }
+              }
+            </button>
+            @if (!collapsed() && isExpanded(item.key)) {
+              <ul class="menu-sublist">
+                @for (child of item.children; track child.route) {
+                  <li>
+                    <a
+                      class="menu-sublink"
+                      [routerLink]="child.route"
+                      routerLinkActive="menu-sublink-active"
+                    >
+                      <span class="menu-sublink-badge">{{ child.label }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          } @else {
+            <a
+              class="menu-link menu-link-single"
+              [routerLink]="item.route"
+              routerLinkActive="menu-link-active"
+              [title]="item.label"
+            >
+              <svg [lucideIcon]="item.icon" [size]="20" class="menu-icon"></svg>
+              @if (!collapsed()) {
+                <span class="menu-label">{{ item.label }}</span>
+              }
+            </a>
+          }
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <footer class="menu-footer">
+    <div class="menu-user-row">
+      <span class="menu-user-avatar">😀</span>
+      @if (!collapsed()) {
+        <span class="menu-user-name">您好! 鐘雅君</span>
+      }
+      <button type="button" class="menu-logout-button" title="登出" (click)="logout()">
+        <svg lucideLogOut [size]="18"></svg>
+      </button>
+    </div>
+    @if (!collapsed()) {
+      <div class="menu-language-row">
+        <button
+          type="button"
+          class="menu-language-button"
+          [class.menu-language-button-active]="language() === '繁中'"
+          (click)="setLanguage('繁中')"
+        >
+          繁中
+        </button>
+        <button
+          type="button"
+          class="menu-language-button"
+          [class.menu-language-button-active]="language() === 'EN'"
+          (click)="setLanguage('EN')"
+        >
+          EN
+        </button>
+      </div>
+    }
+  </footer>
+</aside>

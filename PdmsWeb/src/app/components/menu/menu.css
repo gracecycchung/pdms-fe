@@ -1,0 +1,232 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.menu-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 270px;
+  height: 100%;
+  min-height: 0;
+  background: #0b3a63;
+  color: #ffffff;
+  overflow: hidden;
+  transition: width 0.2s ease;
+}
+
+.menu-sidebar-collapsed {
+  width: 72px;
+}
+
+/* 品牌區 */
+.menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #b0c4de;
+  color: #0b3a63;
+}
+
+.menu-brand-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.menu-collapse-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.menu-collapse-toggle:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 選單區 */
+.menu-nav {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.menu-list,
+.menu-sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.menu-link-parent {
+  font-weight: 700;
+}
+
+.menu-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-link-active,
+.menu-link-active:hover {
+  background: #1a73e8;
+}
+
+.menu-icon {
+  flex-shrink: 0;
+  color: #d5dbe3;
+}
+
+.menu-link:hover .menu-icon,
+.menu-link-active .menu-icon,
+.menu-link-expanded .menu-icon {
+  color: #ffffff;
+}
+
+.menu-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.menu-chevron {
+  flex-shrink: 0;
+}
+
+/* 子選單：背景略深，左側縮排對齊父項目文字 (16 + 20 + 12 = 48) */
+.menu-sublist {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.menu-sublink {
+  display: block;
+  padding: 4px 16px 4px 48px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu-sublink:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-sublink-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  margin-left: -12px;
+  border-radius: 999px;
+}
+
+.menu-sublink-active .menu-sublink-badge {
+  background: #1a73e8;
+  color: #ffffff;
+}
+
+/* 使用者區 */
+.menu-footer {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.menu-user-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-collapse-toggle:focus-visible,
+.menu-logout-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.menu-user-avatar {
+  font-size: 18px;
+}
+
+.menu-user-name {
+  flex: 1;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.menu-logout-button {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.menu-logout-button:hover {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.menu-language-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.menu-language-button {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.menu-language-button-active {
+  border-color: #1a73e8;
+  background: #1a73e8;
+  color: #ffffff;
+  font-weight: 700;
+}

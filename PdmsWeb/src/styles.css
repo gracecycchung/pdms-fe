@@ -1,1 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* system-ui 自動對應各平台原生英數字型，中文則依序退回對應平台的內建字型 */
+  font-family: system-ui, "Microsoft JhengHei", "PingFang TC", "Noto Sans CJK TC", sans-serif;
+}
