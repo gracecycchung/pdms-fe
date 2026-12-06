@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
 import { LucideBox, LucideEye, LucideEyeOff, LucideLock, LucideUser } from '@lucide/angular';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [LucideBox, LucideEye, LucideEyeOff, LucideLock, LucideUser],
@@ -9,7 +9,7 @@ import { LucideBox, LucideEye, LucideEyeOff, LucideLock, LucideUser } from '@luc
   templateUrl: './login.html',
 })
 export class Login {
-  private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
 
   protected readonly username = signal('');
   protected readonly password = signal('');
@@ -32,8 +32,7 @@ export class Login {
     this.showPassword.update((visible) => !visible);
   }
 
-  // 本階段不做驗證，待登入 API 完成後再於導頁前加入
   protected onLogin(): void {
-    this.router.navigateByUrl('/dashboard');
+    this.authService.login();
   }
 }

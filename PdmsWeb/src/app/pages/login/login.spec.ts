@@ -47,10 +47,10 @@ describe('Login', () => {
     expect(toggle.title).toBe('顯示密碼');
   });
 
-  it('should navigate to /dashboard on login click even when fields are empty', async () => {
+  it('should navigate to /settings/accounts on login click even when fields are empty', async () => {
     const navigateSpy = vi.spyOn(router, 'navigateByUrl').mockResolvedValue(true);
     element.querySelector<HTMLButtonElement>('.login-submit')!.click();
-    expect(navigateSpy).toHaveBeenCalledWith('/dashboard');
+    expect(navigateSpy).toHaveBeenCalledWith('/settings/accounts');
   });
 
   it('should not navigate when pressing Enter in an input', () => {

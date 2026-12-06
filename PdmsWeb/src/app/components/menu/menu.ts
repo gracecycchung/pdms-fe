@@ -12,6 +12,7 @@ import {
 } from '@lucide/angular';
 import { filter } from 'rxjs';
 import { MENU_ITEMS } from '../../models/menu-item.model';
+import { AuthService } from '../../services/auth.service';
 
 type MenuLanguage = '繁中' | 'EN';
 
@@ -33,12 +34,14 @@ type MenuLanguage = '繁中' | 'EN';
 })
 export class Menu {
   private readonly router = inject(Router);
+  private readonly authService = inject(AuthService);
 
   protected readonly menuItems = MENU_ITEMS;
 
   protected readonly collapsed = signal(false);
   protected readonly language = signal<MenuLanguage>('繁中');
-  protected readonly expandedKeys = signal<Set<string>>(new Set<string>());
+  // 預設僅展開「基本資料設定」，其餘收合
+  protected readonly expandedKeys = signal<Set<string>>(new Set<string>(['settings']));
 
   constructor() {
     this.expandCurrentRoute();
@@ -55,9 +58,11 @@ export class Menu {
   }
 
   protected toggleMenu(key: string): void {
-    // 收合狀態下點擊，須先展開側邊欄
+    // 收合狀態下點擊，須先展開側邊欄，並確保該項目為展開狀態
     if (this.collapsed()) {
       this.collapsed.set(false);
+      this.expandedKeys.update((keys) => new Set(keys).add(key));
+      return;
     }
     this.expandedKeys.update((keys) => {
       const next = new Set(keys);
@@ -79,7 +84,7 @@ export class Menu {
   }
 
   protected logout(): void {
-    // 待登入功能完成後實作
+    this.authService.logout();
   }
 
   // 自動展開目前網址所屬的父項目
