@@ -1,0 +1,200 @@
+:host {
+  display: block;
+}
+
+/* 外層淺灰 backdrop，login-content 水平垂直置中 */
+.login-backdrop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f3f4f6;
+}
+
+/* 固定 1024 × 576 (16:9)，不做響應式 */
+.login-content {
+  position: relative;
+  flex: none;
+  width: 1024px;
+  height: 576px;
+  background-image: url('/image/login-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(11, 58, 99, 0.15);
+}
+
+/* 左側品牌區 */
+.login-brand {
+  position: absolute;
+  left: 70px;
+  top: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #ffffff;
+}
+
+.login-brand-icon {
+  flex: none;
+  color: #ffffff;
+}
+
+.login-brand-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.login-brand-subtitle {
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 3px solid #4aa3ff;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+/* 右側登入卡片 */
+.login-card {
+  position: absolute;
+  right: 45px;
+  top: 40px;
+  width: 432px;
+  height: 494px;
+  padding: 36px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(37, 99, 235, 0.2);
+}
+
+.login-card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-card-brand-icon {
+  flex: none;
+  color: #1a56db;
+}
+
+.login-card-brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0b1b3f;
+}
+
+.login-card-brand-subtitle {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.login-title {
+  margin-top: 24px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0b1b3f;
+}
+
+.login-description {
+  margin-top: 4px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+/* 輸入欄位 */
+.login-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+  background-color: #f9fafb;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+.login-field:focus-within {
+  border-color: #1a56db;
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+}
+
+.login-field-icon {
+  flex: none;
+  color: #6b7280;
+}
+
+.login-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font-size: 14px;
+  color: #0b1b3f;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.login-input::placeholder {
+  color: #9ca3af;
+}
+
+.login-password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  color: #6b7280;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.login-password-toggle:hover {
+  color: #1a56db;
+}
+
+.login-remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+}
+
+.login-remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1a56db;
+  cursor: pointer;
+}
+
+/* 登入按鈕 */
+.login-submit {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(90deg, #0b4fd1, #1a73e8);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  filter: brightness(1.1);
+}

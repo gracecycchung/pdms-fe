@@ -1,1 +1,65 @@
-<app-under-dev [pageTitle]="'登入'" />
+<section class="login-backdrop">
+  <section class="login-content">
+    <header class="login-brand">
+      <svg class="login-brand-icon" lucideBox [size]="48"></svg>
+      <div class="login-brand-text">
+        <h1 class="login-brand-title">Product Deploy<br />Management System</h1>
+        <p class="login-brand-subtitle">產品佈署管理系統</p>
+      </div>
+    </header>
+
+    <article class="login-card">
+      <header class="login-card-brand">
+        <svg class="login-card-brand-icon" lucideBox [size]="40"></svg>
+        <div class="login-card-brand-text">
+          <h2 class="login-card-brand-title">Product Deploy<br />Management System</h2>
+          <p class="login-card-brand-subtitle">產品佈署管理系統</p>
+        </div>
+      </header>
+
+      <h3 class="login-title">Login</h3>
+      <p class="login-description">Log in to manage product deployments.</p>
+
+      <label class="login-field">
+        <svg class="login-field-icon" lucideUser [size]="18"></svg>
+        <input
+          class="login-input"
+          type="text"
+          placeholder="Username"
+          [value]="username()"
+          (input)="onUsernameInput($event)"
+        />
+      </label>
+
+      <label class="login-field">
+        <svg class="login-field-icon" lucideLock [size]="18"></svg>
+        <input
+          class="login-input"
+          [type]="showPassword() ? 'text' : 'password'"
+          placeholder="Password"
+          [value]="password()"
+          (input)="onPasswordInput($event)"
+        />
+        <button
+          type="button"
+          class="login-password-toggle"
+          [title]="showPassword() ? '隱藏密碼' : '顯示密碼'"
+          (click)="togglePassword()"
+        >
+          @if (showPassword()) {
+            <svg lucideEye [size]="18"></svg>
+          } @else {
+            <svg lucideEyeOff [size]="18"></svg>
+          }
+        </button>
+      </label>
+
+      <label class="login-remember">
+        <input type="checkbox" [checked]="rememberMe()" (change)="onRememberMeChange($event)" />
+        <span>Remember me</span>
+      </label>
+
+      <button type="button" class="login-submit" (click)="onLogin()">Log In</button>
+    </article>
+  </section>
+</section>

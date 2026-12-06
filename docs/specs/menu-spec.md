@@ -41,7 +41,7 @@
 
 - 若新增選單項目，只需修改 `MENU_ITEMS`，元件不需異動。
 - 所有路由已建立於 `app.routes.ts`（`PdmsWeb/src/app/app.routes.ts`），各頁面一律以 `component: XXX` 直接指定元件（不使用 `loadComponent` 延遲載入）；此規格僅負責選單 UI，不異動路由。
-- 路由結構：預設 `''` 導向 `dashboard`；`settings` 與 `build-deploy` 為父路徑，其空路徑分別導向 `accounts`、`pipelines`。
+- 路由結構：預設 `''` 導向 `login` (見 `login-spec.md`)，登入後導向 `/dashboard`；`settings` 與 `build-deploy` 為父路徑，其空路徑分別導向 `accounts`、`pipelines`。
 - `MENU_ITEMS` 中的 `route` 必須與 `app.routes.ts` 的完整路徑一致（含父路徑，例如 `/settings/accounts`）；子選單的啟用（高亮）狀態依目前網址是否符合該 `route` 判斷。
 
 ## 5. 畫面規格

@@ -9,7 +9,7 @@ import { Products } from './pages/settings/products/products';
 import { Targets } from './pages/settings/targets/targets';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
   { path: 'login', component: Login },
   { path: 'dashboard', component: Dashboard },
   {
