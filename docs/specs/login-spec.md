@@ -13,7 +13,7 @@
 | 項目 | 路徑 |
 |------|------|
 | 設計圖 | `docs/specs/pdms-login.png` (1142 × 717) |
-| 背景圖 | `PdmsWeb/public/image/login-background.png` (1672 × 941，約 16:9，圖中不含文字) |
+| 背景圖 | `PdmsWeb/public/images/login-background.png` (1672 × 941，約 16:9，圖中不含文字) |
 | 登入頁 (含 backdrop 與登入畫面，路由 `/login`) | `PdmsWeb/src/app/pages/login/` (`login.ts`、`login.html`、`login.css`、`login.spec.ts`) |
 | 路由 | `PdmsWeb/src/app/app.routes.ts` (已有 `login` 路由；**預設路由 `''` 需改為導向 `login`**) |
 
@@ -36,7 +36,7 @@
 ### 4.2 login-content 區塊尺寸與背景
 
 - 固定尺寸 **1024px × 576px** (16:9，約為設計圖 910 × 512 放大 1.125 倍)，以 `width` / `height` 直接寫死；**不做響應式**，不隨視窗大小縮放。
-- 背景圖使用 `/image/login-background.png`，設定 `background-size: cover`、`background-position: center`、`background-repeat: no-repeat`。
+- 背景圖使用 `/images/login-background.png`，設定 `background-size: cover`、`background-position: center`、`background-repeat: no-repeat`。
 - 背景圖區塊使用圓角 `16px` (`border-radius: 16px`)，並設定 `overflow: hidden` 讓背景圖與內部元素不超出圓角；不加外框；可加輕微陰影 (如 `0 8px 32px rgba(11, 58, 99, 0.15)`)。
 - 內部分為左右兩區：左側品牌區、右側登入卡片。
 
@@ -111,7 +111,7 @@
 
 - [ ] 開啟根網址 `/` 會導向 `/login`。
 - [ ] 瀏覽 `/login` 時不顯示側邊選單，畫面為淺灰色 backdrop，`login-content` 置中。
-- [ ] 登入畫面直接做在 `Login` 頁面 (無 `app-login-content` 元件)；`login-content` 區塊固定尺寸 1024px × 576px (16:9)，背景圖為 `/image/login-background.png`，且為圓角。
+- [ ] 登入畫面直接做在 `Login` 頁面 (無 `app-login-content` 元件)；`login-content` 區塊固定尺寸 1024px × 576px (16:9)，背景圖為 `/images/login-background.png`，且為圓角。
 - [ ] 左側品牌文字、右側登入卡片的位置與配色與設計圖一致，且不遮蓋背景插圖。
 - [ ] 帳號與密碼欄位具備圖示、placeholder 與 focus 樣式。
 - [ ] 密碼可顯示 / 隱藏，圖示與 `title` 隨之切換。
